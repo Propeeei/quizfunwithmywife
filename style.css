@@ -1,0 +1,721 @@
+/* --- CSS Variables --- */
+:root {
+    /* Warna Homepage & Pop-up */
+    --homepage-bg-start: #ede7f6;
+    --homepage-bg-end: #fce4ec;
+    --homepage-title-color: #6a1b9a;
+    --character-card-bg: rgba(255, 255, 255, 0.3);
+    --character-card-border: rgba(255, 255, 255, 0.5);
+    --character-card-glow: rgba(236, 64, 122, 0.4);
+    
+    --popup-bg: #ffffff;
+    --popup-border: #e1bee7;
+    --popup-shadow: rgba(0, 0, 0, 0.1);
+    --popup-text-color: #4a4a4a;
+    
+    --btn-continue: #81c784;
+    --btn-back: #e57373;
+
+    /* Warna Kuis & Latar Belakang Galaksi */
+    --header-color: #fce4ec;
+    --content-color: white;
+    --searchbar-color: #ffe0b2;
+    --primary-btn-color: #ffccbc;
+    --primary-btn-hover: #ffab91;
+    --correct-color: #c8e6c9;
+    --incorrect-color: #ffccbc;
+    --border-color: #333333;
+    --sky-top: #2c3e50;
+    --sky-bottom: #34495e;
+    --moon-color: #fefcd7;
+
+    /* Font */
+    --font-body: 'Poppins', sans-serif;
+    --font-heading: 'Fredoka One', cursive;
+    --font-homepage-title: 'Pacifico', cursive;
+    --font-popup-text: 'Poppins', sans-serif;
+}
+
+/* --- Pengaturan Dasar & Halaman --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    overflow: hidden;
+    position: relative;
+    color: var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: #e5d9f2; /* Fallback color */
+}
+
+/* Transisi Halaman (Fade Sederhana & Stabil) */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease-in-out, visibility 0.6s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- Desain Homepage (Magis & Menggemaskan) --- */
+#homepage {
+    padding: 0;
+    overflow: hidden; 
+}
+
+.homepage-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.bg-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+#bg-layer-1 {
+    background: linear-gradient(315deg, #f9c5d1, #9795ef, #f5d7e3, #a2d2ff);
+    background-size: 400% 400%;
+    animation: gradient-animation 20s ease infinite;
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#bg-layer-2 {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='blur-filter'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='20' cy='50' r='15' fill='rgba(255,255,255,0.7)' filter='url(%23blur-filter)'/%3E%3Ccircle cx='40' cy='40' r='20' fill='rgba(255,255,255,0.7)' filter='url(%23blur-filter)'/%3E%3Ccircle cx='60' cy='55' r='25' fill='rgba(255,255,255,0.7)' filter='url(%23blur-filter)'/%3E%3Ccircle cx='80' cy='45' r='15' fill='rgba(255,255,255,0.7)' filter='url(%23blur-filter)'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 500px;
+    animation: drift-clouds 80s linear infinite;
+}
+
+@keyframes drift-clouds {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 0; }
+}
+
+#interactive-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    transition: transform 0.2s ease-out, opacity 0.5s ease-out;
+}
+
+.homepage-content {
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+}
+
+.homepage-title {
+    font-family: var(--font-homepage-title);
+    font-weight: 400;
+    font-size: 4.5rem;
+    color: white;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px #e16092, 4px 4px 5px rgba(0,0,0,0.2);
+    margin-bottom: 60px;
+    animation: title-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes title-glow {
+    from { text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px #e16092, 4px 4px 5px rgba(0,0,0,0.2); }
+    to { text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px #e16092, 4px 4px 5px rgba(0,0,0,0.2); }
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 40px;
+    justify-content: center;
+    align-items: end;
+}
+
+.character-card {
+    background-color: var(--character-card-bg);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--character-card-border);
+    border-radius: 25px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: float-bob 6s ease-in-out infinite;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+}
+
+.character-card:nth-child(2) { animation-delay: -1.5s; }
+.character-card:nth-child(3) { animation-delay: -3s; }
+.character-card:nth-child(4) { animation-delay: -4.5s; }
+
+
+@keyframes float-bob {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50% { transform: translateY(-15px) rotate(1deg); }
+}
+
+.character-card:hover {
+    transform: scale(1.15) translateY(-15px);
+    box-shadow: 0 0 40px var(--character-card-glow);
+    animation-play-state: paused;
+    border-color: white;
+}
+
+.character-card img {
+    width: 100%;
+    max-width: 140px;
+    height: auto;
+    border-radius: 20px;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.15));
+}
+
+/* --- Desain Pop-up (Clean & Animasi) --- */
+#popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-out, visibility 0.3s;
+}
+#popup-overlay:not(.hide) {
+    opacity: 1;
+    visibility: visible;
+}
+
+#popup-box {
+    background: var(--popup-bg);
+    padding: 35px 45px;
+    border: 2px solid var(--popup-border);
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px var(--popup-shadow);
+    max-width: 480px;
+    transform: scale(0.7) translateY(50px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.4s ease-out;
+}
+#popup-overlay:not(.hide) #popup-box {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+#popup-text {
+    font-family: var(--font-popup-text);
+    font-size: 1.4rem;
+    color: var(--popup-text-color);
+    margin-bottom: 25px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+#popup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.popup-btn {
+    padding: 10px 28px;
+    border: none;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.popup-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.popup-btn.continue { background-color: var(--btn-continue); }
+.popup-btn.back { background-color: var(--btn-back); }
+
+/* --- Desain Halaman Kuis (Latar Belakang Galaksi) --- */
+#quiz-page {
+    background: radial-gradient(ellipse at bottom, var(--sky-bottom) 0%, var(--sky-top) 100%);
+}
+
+.stars-small, .stars-medium, .stars-large {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+.stars-small { box-shadow: 10px 20px #FFF, 50px 80px #FFF, 120px 150px #FFF, 200px 300px #FFF, 350px 400px #FFF, 500px 550px #FFF, 700px 720px #FFF, 850px 900px #FFF, 1000px 1050px #FFF, 1100px 1200px #FFF, 1300px 1350px #FFF, 1400px 1480px #FFF, 1550px 1600px #FFF, 1700px 1780px #FFF, 1850px 1900px #FFF, 1980px 20px #FFF, 1990px 80px #FFF, 1800px 150px #FFF, 1700px 300px #FFF, 1500px 400px #FFF, 1300px 550px #FFF, 1100px 720px #FFF, 900px 900px #FFF, 700px 1050px #FFF, 500px 1200px #FFF, 300px 1350px #FFF, 100px 1480px #FFF, 250px 100px #FFF, 450px 600px #FFF, 650px 250px #FFF, 800px 800px #FFF, 1000px 100px #FFF, 1200px 400px #FFF; animation-duration: 2s; }
+.stars-medium { width: 2px; height: 2px; box-shadow: 30px 40px #FFF, 90px 110px #FFF, 250px 280px #FFF, 400px 430px #FFF, 600px 630px #FFF, 800px 830px #FFF; animation-duration: 3s; }
+.stars-large { width: 3px; height: 3px; box-shadow: 70px 60px #FFF, 180px 200px #FFF, 330px 350px #FFF, 550px 580px #FFF, 750px 780px #FFF, 950px 980px #FFF; animation-duration: 4s; }
+
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.moon {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    box-shadow: 15px 15px 0 0 var(--moon-color);
+    top: 10%;
+    right: 10%;
+    z-index: 0;
+}
+
+.shooting-star {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(-45deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 0));
+    border-radius: 999px;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1));
+    animation: tail 4s ease-in-out infinite, shooting 4s ease-in-out infinite;
+    z-index: 0;
+    opacity: 0;
+}
+
+.shooting-star:nth-of-type(1) { top: 10%; left: -100px; animation-delay: 0s; animation-duration: 4s; width: 150px; }
+.shooting-star:nth-of-type(2) { top: 30%; left: -200px; animation-delay: 1.5s; animation-duration: 5s; width: 120px; }
+.shooting-star:nth-of-type(3) { top: 50%; left: -50px; animation-delay: 3s; animation-duration: 3.5s; width: 180px; }
+.shooting-star:nth-of-type(4) { top: 20%; left: -300px; animation-delay: 4.5s; animation-duration: 6s; width: 100px; }
+.shooting-star:nth-of-type(5) { top: 65%; left: -150px; animation-delay: 6s; animation-duration: 4s; width: 160px; }
+
+@keyframes tail {
+    0% { width: 0; }
+    30% { width: var(--initial-width, 150px); }
+    100% { width: 0; }
+}
+
+@keyframes shooting {
+    0% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(calc(100vw + 300px)); opacity: 0; }
+}
+
+.browser-window { width: 100%; max-width: 700px; background-color: var(--header-color); border: 3px solid var(--border-color); border-radius: 12px; box-shadow: 8px 8px 0px 0px var(--border-color); overflow: visible; z-index: 1; }
+.browser-header { display: flex; align-items: center; padding: 10px 15px; border-bottom: 3px solid var(--border-color); }
+.window-controls { display: flex; gap: 8px; margin-right: 15px; }
+.control-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--border-color); }
+.fake-search-bar { flex-grow: 1; background-color: var(--searchbar-color); padding: 8px 15px; border-radius: 8px; border: 2px solid var(--border-color); text-align: center; font-family: var(--font-heading); font-size: 1.2rem; color: var(--border-color); }
+.browser-content { background-color: var(--content-color); padding: 30px; }
+.quiz-container { text-align: center; }
+
+/* Progress Bar Pac-Man (Disederhanakan) */
+.progress-container {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    margin: 0 auto 30px auto;
+    height: 30px;
+}
+
+.pacman {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--searchbar-color);
+    border: 2px solid var(--border-color);
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 2;
+    transition: left 0.4s linear;
+    transform: translate(-50%, -50%);
+}
+
+.pacman-mouth {
+    width: 101%;
+    height: 100%;
+    clip-path: polygon(100% 74%, 44% 48%, 100% 21%);
+    background-color: var(--border-color);
+    animation: eat 0.5s linear infinite;
+}
+
+@keyframes eat {
+    0%, 100% { clip-path: polygon(100% 74%, 44% 48%, 100% 21%); }
+    50% { clip-path: polygon(100% 60%, 44% 48%, 100% 40%); }
+}
+
+.progress-bar-overlay {
+    height: 18px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    padding: 2px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    width: 100%;
+}
+
+.progress {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-btn-hover), var(--primary-btn-color));
+    border-radius: 6px;
+    transition: width 0.4s ease-out;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--border-color);
+    font-weight: 600;
+    font-size: 0.8rem;
+    z-index: 3;
+    text-shadow: 1px 1px 1px white;
+}
+
+.question-header {
+    margin-bottom: 15px;
+}
+
+#question-text {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    margin-bottom: 0;
+    font-size: 1.6rem;
+    line-height: 1.4;
+}
+
+/* Posisi & Gaya Hint Area (Posisi Sempurna Dikembalikan) */
+.hint-area {
+    position: absolute;
+    bottom: 80px;
+    right: 90px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 200px;
+}
+
+.hint-sticker {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    filter: drop-shadow(4px 4px 5px rgba(0,0,0,0.2));
+    margin-bottom: 15px;
+    animation: floating 3s ease-in-out infinite alternate;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(-2deg); }
+}
+
+#ask-me-btn {
+    padding: 15px 25px;
+    border: unset;
+    border-radius: 15px;
+    color: var(--border-color);
+    z-index: 1;
+    background: var(--searchbar-color);
+    position: relative;
+    font-weight: 1000;
+    font-size: 17px;
+    -webkit-box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+    box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+    transition: all 250ms;
+    overflow: hidden;
+    cursor: pointer;
+}
+#ask-me-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    border-radius: 15px;
+    background-color: var(--primary-btn-color);
+    z-index: -1;
+    -webkit-box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+    box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+    transition: all 250ms;
+}
+#ask-me-btn:hover {
+    color: white;
+}
+#ask-me-btn:hover::before {
+    width: 100%;
+}
+#ask-me-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    filter: grayscale(80%);
+}
+#ask-me-btn:disabled:hover::before {
+    width: 0;
+}
+
+.clue-box {
+    background-color: #fffacd;
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    padding: 15px;
+    width: 280px;
+    font-style: normal;
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--border-color);
+    position: absolute;
+    bottom: 250px;
+    right: 5px;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    box-shadow: 4px 4px 0px 0px var(--border-color);
+    text-align: center;
+}
+.clue-box::after {
+    content: '';
+    position: absolute;
+    bottom: -13px;
+    right: 50px;
+    transform: translateX(50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--border-color);
+}
+.clue-box.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ==========================================================
+   PERUBAHAN: Stiker Feedback (Animasi Masuk Lebih Lucu)
+   ========================================================== */
+#feedback-container {
+    position: fixed;
+    left: 50px;
+    bottom: 50px;
+    width: 250px;
+    height: 300px; /* Cukup tinggi untuk menampung stiker yang muncul dari bawah */
+    z-index: 50;
+    pointer-events: none; 
+    overflow: hidden; /* Penting agar stiker tidak terlihat saat berada di luar container */
+}
+
+.sticker-feedback {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    transform: translateY(100%); /* Awalnya di bawah container */
+    opacity: 0;
+    visibility: hidden;
+    
+    transition: none; /* Hapus transisi default agar animasi keyframe bisa mengambil alih */
+}
+
+/* Animasi untuk memunculkan stiker */
+.sticker-feedback.show {
+    visibility: visible;
+    animation: feedback-pop-up 2.5s forwards; /* Durasi 2.5 detik untuk muncul, goyang, dan diam */
+}
+
+/* Animasi baru: muncul dari bawah, goyang lucu, lalu kembali ke posisi bawah */
+@keyframes feedback-pop-up {
+    0% { 
+        transform: translateY(100%) scale(0.7) rotate(-5deg); 
+        opacity: 0; 
+        filter: brightness(0.8);
+    }
+    15% { 
+        transform: translateY(-20%) scale(1.1) rotate(5deg); 
+        opacity: 1; 
+        filter: brightness(1.1);
+    } /* Melambung agak tinggi */
+    30% { 
+        transform: translateY(0%) scale(1) rotate(-2deg); 
+        filter: brightness(1);
+    } /* Kembali ke posisi normal, sedikit goyang */
+    50% { 
+        transform: translateY(-5%) scale(1.03) rotate(3deg); 
+    } /* Sedikit melambung lagi */
+    70% { 
+        transform: translateY(0%) scale(1) rotate(-1deg); 
+    } /* Kembali normal lagi */
+    90% { 
+        transform: translateY(0%) scale(1) rotate(0deg); 
+        opacity: 1; 
+    } /* Diam sejenak sebelum hilang */
+    100% { 
+        transform: translateY(100%) scale(0.7); 
+        opacity: 0; 
+        visibility: hidden; 
+    } /* Kembali ke bawah dan menghilang */
+}
+
+
+/* Kelas untuk menyembunyikan stiker setelah animasi muncul (jika diperlukan reset cepat) */
+.sticker-feedback.hide-animation {
+    /* Animasi ini mungkin tidak diperlukan jika feedback-pop-up menangani keseluruhan siklus */
+    /* Namun jika ingin memastikan, bisa diaktifkan dengan durasi pendek */
+    /* animation: slide-down-out 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards; */
+}
+
+
+.sticker-feedback img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    filter: drop-shadow(5px 5px 8px rgba(0,0,0,0.3));
+}
+
+.sticker-feedback .bubble-chat {
+    background: white;
+    color: var(--border-color);
+    padding: 10px 15px;
+    border-radius: 15px;
+    border: 3px solid var(--border-color);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    margin-bottom: -10px;
+    position: relative;
+    box-shadow: 4px 4px 0px 0px var(--border-color);
+}
+
+.sticker-feedback .bubble-chat::after {
+    content: '';
+    position: absolute;
+    bottom: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--border-color);
+}
+
+
+.btn-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0; }
+.btn { background-color: white; border: 3px solid var(--border-color); border-radius: 12px; padding: 15px; font-size: 1rem; font-weight: 600; font-family: var(--font-body); color: var(--border-color); cursor: pointer; transition: all 0.2s ease; text-align: left; box-shadow: 4px 4px 0px 0px var(--border-color); }
+.btn:hover:not(:disabled) { background-color: var(--searchbar-color); transform: translate(2px, 2px); box-shadow: 2px 2px 0px 0px var(--border-color); }
+.btn:disabled { cursor: not-allowed; opacity: 0.7; }
+.btn.correct { background-color: var(--correct-color); color: var(--border-color); transform: translate(4px, 4px); box-shadow: 0px 0px 0px 0px var(--border-color); }
+.btn.incorrect { background-color: var(--incorrect-color); color: var(--border-color); transform: translate(4px, 4px); box-shadow: 0px 0px 0px 0px var(--border-color); }
+.controls { display: flex; justify-content: center; align-items: center; margin-top: 25px; }
+#next-btn, #play-again-btn { background-color: var(--primary-btn-color); color: var(--border-color); border-radius: 12px; padding: 12px 35px; font-size: 1.1rem; font-weight: 600; font-family: var(--font-heading); border: 3px solid var(--border-color); cursor: pointer; box-shadow: 4px 4px 0px 0px var(--border-color); transition: all 0.2s ease; }
+#next-btn:hover, #play-again-btn:hover { background-color: var(--primary-btn-hover); transform: translate(2px, 2px); box-shadow: 2px 2px 0px 0px var(--border-color); }
+#score-text { font-size: 1.2rem; font-weight: 600; }
+#score-message { font-size: 1rem; color: #555; margin-bottom: 20px; }
+.hide { display: none; }
+#selected-character-result { margin-bottom: 20px; }
+#selected-character-result img { width: 100px; height: 100px; border-radius: 50%; border: 4px solid var(--primary-btn-color); object-fit: cover; }
+
+@media (max-width: 768px) {
+    .homepage-title { font-size: 2.8rem; }
+    .character-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px; }
+    .character-card { padding: 15px; min-height: 160px; }
+    .character-card img { max-width: 100px; }
+    #popup-box { max-width: 90%; padding: 25px 30px; }
+    #popup-text { font-size: 1.2rem; }
+    .popup-btn { padding: 8px 20px; font-size: 0.95rem; }
+    .hint-area { width: 120px; bottom: 15px; right: 15px; }
+    .hint-sticker { width: 120px; height: 120px; }
+    .clue-box { width: 180px; bottom: 140px; right: auto; left: 50%; transform: translateX(-50%) translateY(20px); font-size: 0.85rem; }
+    .clue-box.visible { transform: translateX(-50%) translateY(0); }
+    .clue-box::after { left: 50%; transform: translateX(-50%); }
+
+    #feedback-container {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 20px;
+        width: 180px;
+        height: 250px;
+    }
+    .sticker-feedback img {
+        width: 150px;
+        height: 150px;
+    }
+    .sticker-feedback .bubble-chat {
+        font-size: 1rem;
+    }
+}
+@media (max-width: 480px) {
+    .homepage-title { font-size: 2.2rem; }
+    .character-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+    .character-card { min-height: 140px; }
+    .character-card img { max-width: 80px; }
+    .hint-area { display: none; }
+    #feedback-container {
+        display: none;
+    }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Spesial Untukmu ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Fredoka+One&family=Montserrat:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="homepage" class="page active">
+        <div class="homepage-background">
+            <div class="bg-layer" id="bg-layer-1"></div>
+            <div class="bg-layer" id="bg-layer-2"></div>
+            <div id="interactive-particles"></div>
+        </div>
+
+        <div class="homepage-content">
+            <h1 class="homepage-title">Pilih Karaktermu</h1>
+            <div id="character-selection" class="character-grid">
+                </div>
+        </div>
+    </div>
+
+    <div id="quiz-page" class="page">
+        <div id="feedback-container">
+            <div id="feedback-benar1" class="sticker-feedback hide">
+                <p class="bubble-chat">Hebat Sayang!</p>
+                <img src="assets/stikerbenar1.png" alt="Benar!">
+            </div>
+            <div id="feedback-benar2" class="sticker-feedback hide">
+                <p class="bubble-chat">I love you babyy</p>
+                <img src="assets/stikerbenar2.png" alt="Benar!">
+            </div>
+            <div id="feedback-salah1" class="sticker-feedback hide">
+                <p class="bubble-chat">Yah salah, coba lagi!</p>
+                <img src="assets/stikersalah1.png" alt="Salah!">
+            </div>
+            <div id="feedback-salah2" class="sticker-feedback hide">
+                <p class="bubble-chat">Ayo fokus dongg!</p>
+                <img src="assets/stikersalah2.png" alt="Salah!">
+            </div>
+        </div>
+
+        <div class="stars-small"></div>
+        <div class="stars-medium"></div>
+        <div class="stars-large"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="moon"></div>
+
+        <div class="browser-window">
+            <div class="browser-header">
+                <div class="window-controls">
+                    <div class="control-dot" style="background-color: #ff5f56;"></div>
+                    <div class="control-dot" style="background-color: #ffbd2e;"></div>
+                    <div class="control-dot" style="background-color: #27c93f;"></div>
+                </div>
+                <div class="fake-search-bar">
+                    QUIZ WITH MY GF 🤍
+                </div>
+            </div>
+            <div class="browser-content">
+                <div class="quiz-container">
+                    <div id="pacman-progress-container" class="progress-container">
+                        <div class="pacman">
+                            <div class="pacman-mouth"></div>
+                        </div>
+                        <div class="progress-bar-overlay">
+                            <div class="progress"></div>
+                            <div class="progress-text"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-header">
+                        <h1 id="question-text">Teks Pertanyaan</h1>
+                    </div>
+                    <div id="answer-buttons" class="btn-grid"></div>
+                    <div class="controls">
+                        <button id="next-btn" class="next-btn hide">Berikutnya</button>
+                    </div>
+                </div>
+
+                <div id="hint-area" class="hint-area hide">
+                    <div id="clue-box" class="clue-box hide"></div>
+                    <img src="assets/stiker1.png" alt="Hint Sticker" class="hint-sticker">
+                    <button id="ask-me-btn" class="ask-me-btn">Ask Me!</button>
+                </div>
+
+                <div id="result-container" class="hide">
+                    <div id="selected-character-result"></div>
+                    <h1 class="result-title">Kuis Selesai!</h1>
+                    <p id="score-text">Skor kamu adalah...</p>
+                    <p id="score-message"></p>
+                    <button id="play-again-btn">Main Lagi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="popup-overlay" class="hide">
+        <div id="popup-box">
+            <p id="popup-text"></p>
+            <div id="popup-buttons">
+                </div>
+        </div>
+    </div>
+    
+    <audio id="home-sound" src="assets/home.mp3" loop></audio>
+    <audio id="quiz-sound" src="assets/lobby.mp3" loop></audio>
+    <audio id="click-sound" src="assets/click.mp3"></audio>
+    <audio id="correct-sound" src="assets/benar.mp3"></audio>
+    <audio id="wrong-sound" src="assets/salah.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
